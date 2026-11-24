@@ -2,24 +2,35 @@
 
 namespace Database\Seeders;
 
+use App\Models\Comment;
+use App\Models\Image;
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
     /**
      * Seed the application's database.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        try {
+            // Seeders, en ordre de dependències
+            $this->call([
+                RoleSeeder::class,
+                UserSeeder::class,
+                GeographySeeder::class,
+                ClubSeeder::class,
+                RefereeSeeder::class,
+                EventSeeder::class,
+            ]);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+            // Factories
+            User::factory(10)->create();
+            Comment::factory(100)->create();
+            Image::factory(100)->create();
+        } catch (\Exception $e) {
+            echo "Error: " . $e->getMessage();
+        }
     }
 }
