@@ -14,8 +14,10 @@ return new class extends Migration
         Schema::create('players', function (Blueprint $table) {
             $table->id();
             $table->string('nickname');
-            $table->integer('shirtNumber')->unique();
+            $table->integer('shirtNumber');
             $table->foreignId('person_id')->constrained()->onUpdate('restrict')->onDelete('restrict');
+            $table->foreignId('team_id')->constrained()->onUpdate('restrict')->onDelete('restrict');
+            $table->unique(['team_id', 'shirtNumber'], 'uq_players_team_shirt');
             $table->timestamps();
         });
     }

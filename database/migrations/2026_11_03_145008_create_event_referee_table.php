@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('event_id')->constrained()->onUpdate('restrict')->onDelete('restrict');
             $table->foreignId('referee_id')->constrained()->onUpdate('restrict')->onDelete('restrict');
+            $table->unique(['event_id', 'referee_id'], 'uq_event_referee');
             $table->timestamps();
         });
     }

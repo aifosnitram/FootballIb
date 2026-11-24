@@ -16,6 +16,7 @@ return new class extends Migration
             $table->foreignId('event_id')->constrained()->onUpdate('restrict')->onDelete('restrict');
             $table->foreignId('player_id')->constrained()->onUpdate('restrict')->onDelete('restrict');
             $table->integer('goals');
+            $table->unique(['event_id', 'player_id'], 'uq_event_player');
             $table->timestamps();
         });
     }

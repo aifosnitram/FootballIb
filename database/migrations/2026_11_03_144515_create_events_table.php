@@ -22,6 +22,7 @@ return new class extends Migration
             $table->integer('local_team_goals');
             $table->integer('visitor_team_goals'); 
             $table->foreignId('matchday_id')->constrained()->onUpdate('restrict')->onDelete('restrict');
+            $table->unique(['matchday_id', 'local_team_id', 'visitor_team_id'], 'uq_events_matchday_fixture');
             $table->timestamps();
         });
     }

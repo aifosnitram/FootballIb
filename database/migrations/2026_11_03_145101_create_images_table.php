@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('url');
             $table->foreignId('comment_id')->constrained()->onUpdate('restrict')->onDelete('restrict');
+            $table->unique(['comment_id', 'url'], 'uq_images_comment_url');
             $table->timestamps();
         });
     }
