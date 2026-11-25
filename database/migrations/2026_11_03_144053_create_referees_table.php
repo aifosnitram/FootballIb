@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('referees', function (Blueprint $table) {
             $table->id();
-            $table->integer('shirtNumber')->unique();
+            $table->integer('shirt_number')->unique();
             $table->foreignId('person_id')->constrained()->onUpdate('restrict')->onDelete('restrict');
             $table->timestamps();
         });

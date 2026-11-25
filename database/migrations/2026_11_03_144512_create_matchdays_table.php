@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('matchdays', function (Blueprint $table) {
             $table->id();
-            $table->date('dateOfReference');
+            $table->date('date_of_reference');
             $table->timestamps();
         });
     }
