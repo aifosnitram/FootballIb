@@ -11,6 +11,11 @@ class Province extends Model
 {
     use HasFactory;
 
+    protected $fillable = [
+        'name',
+        'country_id',
+    ];
+
     public function country(): BelongsTo
     {
         return $this->belongsTo(Country::class);

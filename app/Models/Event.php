@@ -11,6 +11,17 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Event extends Model
 {
     use HasFactory;
+    protected $fillable = [
+        'matchday_id',
+        'local_team_id',
+        'visitor_team_id',
+        'day_of_match',
+        'match_hour',
+        'visitor_team_goals',
+        'local_team_goals',
+        'total_score',
+        'count_score'
+    ];
 
     public function matchday(): BelongsTo
     {

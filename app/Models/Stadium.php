@@ -11,6 +11,12 @@ class Stadium extends Model
 {
     use HasFactory;
 
+    protected $fillable = [
+        'name',
+        'address',
+        'location_id',
+    ];
+
     public function location(): BelongsTo
     {
         return $this->belongsTo(Location::class);

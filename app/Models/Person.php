@@ -10,6 +10,13 @@ class Person extends Model
 {
     use HasFactory;
 
+    protected $fillable = [
+        'first_name',
+        'last_name',
+        'date_of_birth',
+        'nationality',
+    ];
+
     public function player(): HasOne
     {
         return $this->hasOne(Player::class);

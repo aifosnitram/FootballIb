@@ -10,6 +10,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Team extends Model
 {
     use HasFactory;
+    protected $fillable = [
+        'team_name',
+        'stadium_id',
+    ];
 
     public function stadium(): BelongsTo
     {

@@ -10,6 +10,9 @@ class Matchday extends Model
 {
     use HasFactory;
 
+    protected $fillable = [
+        'dateOfReference',
+    ];
     public function events(): HasMany
     {
         return $this->hasMany(Event::class);

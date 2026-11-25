@@ -11,6 +11,10 @@ class Referee extends Model
 {
     use HasFactory;
 
+    protected $fillable = [
+        'person_id',
+    ];
+
     public function person(): BelongsTo
     {
         return $this->belongsTo(Person::class);

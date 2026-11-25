@@ -10,6 +10,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Location extends Model
 {
     use HasFactory;
+    protected $fillable = [
+        'name',
+        'province_id',
+    ];
 
     public function province(): BelongsTo
     {
