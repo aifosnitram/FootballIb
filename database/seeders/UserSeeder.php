@@ -34,7 +34,7 @@ class UserSeeder extends Seeder
             $jsonData = file_get_contents(base_path('JSON/users.json'));
             $usuaris = json_decode($jsonData, true);
 
-            $visitantRole = Role::where('name', 'visitant')->value('id');
+            $adminRole = Role::where('name', 'admin')->value('id');
             foreach ($usuaris['usuaris']['usuari'] as $usuari) {
                 User::firstOrCreate(
                     ['email' => $usuari['email']],
@@ -44,7 +44,7 @@ class UserSeeder extends Seeder
                         'dni' => $usuari['dni'],
                         'phone' => $usuari['telefon'],
                         'password' => Hash::make($usuari['password']),
-                        'role_id' => $visitantRole,
+                        'role_id' => $adminRole,
                         'email_verified_at' => now(),
                     ]
                 );

@@ -13,9 +13,13 @@ class RoleSeeder extends Seeder
     public function run(): void
     {
         try {
-            foreach (['admin', 'gestor', 'visitant'] as $name) {
-                Role::firstOrCreate(['name' => $name]);
-            }
+            Role::create([
+                'name' => 'admin'
+            ]);
+
+            Role::firstOrCreate([
+                'name' => 'visitant'
+            ]);
         } catch (\Exception $e) {
             echo "Error: " . $e->getMessage();
         }

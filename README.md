@@ -1,3 +1,19 @@
+# footballIB
+
+Base de dades del projecte: **MariaDB** (el que porta XAMPP), no SQLite. Els canvis al `.env`:
+
+```
+DB_CONNECTION=mariadb
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=footballIB
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Amb el MySQL de XAMPP engegat, `php artisan migrate:fresh --seed`. Els triggers que mantenen
+`total_score` i `count_score` són SQL de MariaDB, així que les migracions no es poden córrer a SQLite.
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">

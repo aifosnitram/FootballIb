@@ -15,6 +15,10 @@ class GeographySeeder extends Seeder
     public function run(): void
     {
         try {
+            // Espanya es crea a mà amb el nom exacte que
+            // fan servir els fitxers de províncies per enllaçar-hi.
+            Country::firstOrCreate(['name' => 'España']);
+
             // Països
             $paisos = json_decode(file_get_contents(base_path('JSON/paises_europa.json')), true);
             foreach ($paisos as $pais) {

@@ -11,7 +11,7 @@ class Matchday extends Model
     use HasFactory;
 
     protected $fillable = [
-        'dateOfReference',
+        'date_of_reference',
     ];
     public function events(): HasMany
     {

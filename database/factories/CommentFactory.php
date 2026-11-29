@@ -17,13 +17,23 @@ class CommentFactory extends Factory
      */
     public function definition(): array
     {
+        // El comentari surt del partit que comenta: primer el partit, despres la data.
+        $event = Event::inRandomOrder()->firstOrFail();
+
+        // Del dia del partit fins avui; si el partit encara no s'ha jugat, els ultims tres mesos.
+        $from = $event->day_of_match <= now()->toDateString() ? $event->day_of_match : now()->subMonths(3)->toDateString();
+
+        $when = fake()->dateTimeBetween($from, 'now');
+
         return [
-            'commentDate' => fake()->dateTimeBetween('-3 months')->format('Y-m-d'),
+            'comment_date' => $when->format('Y-m-d'),
+            'created_at' => $when,
+            'updated_at' => now(),
             'comment' => fake()->sentence(),
-            'score' => fake()->numberBetween(0, 10),
-            // Nous comentaris entren aprovats: si no, no sumarien al total del partit.
-            'status' => 'y',
-            'event_id' => Event::inRandomOrder()->value('id'),
+            'score' => fake()->numberBetween(1, 5),
+            // L'enunciat demana que l'estat surti a l'atzar entre aprovat i pendent.
+            'status' => fake()->randomElement(['y', 'n']),
+            'event_id' => $event->id,
             'user_id' => User::inRandomOrder()->value('id'),
         ];
     }

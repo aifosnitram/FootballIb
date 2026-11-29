@@ -13,6 +13,7 @@ class Referee extends Model
 
     protected $fillable = [
         'person_id',
+        'shirt_number',
     ];
 
     public function person(): BelongsTo

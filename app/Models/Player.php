@@ -11,6 +11,13 @@ class Player extends Model
 {
     use HasFactory;
 
+    protected $fillable = [
+        'person_id',
+        'team_id',
+        'shirt_number',
+        'nickname',
+    ];
+
     public function person(): BelongsTo
     {
         return $this->belongsTo(Person::class);

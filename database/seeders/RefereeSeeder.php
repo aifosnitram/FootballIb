@@ -25,7 +25,7 @@ class RefereeSeeder extends Seeder
 
                 Referee::firstOrCreate(
                     ['person_id' => $person->id],
-                    ['shirtNumber' => $refereeData['shirt_number']]
+                    ['shirt_number' => $refereeData['shirt_number']]
                 );
             }
         } catch (\Exception $e) {

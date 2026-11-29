@@ -29,9 +29,9 @@ class DatabaseSeeder extends Seeder
             ]);
 
             // Factories
-            User::factory(10)->create();
+            User::factory(100)->create();
             Comment::factory(100)->create();
-            Image::factory(100)->create();
+            Image::factory(1000)->create();
         } catch (\Exception $e) {
             echo "Error: " . $e->getMessage();
         }

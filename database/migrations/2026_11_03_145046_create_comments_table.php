@@ -30,8 +30,8 @@ return new class extends Migration
             BEGIN
                 IF (NEW.status = "y") THEN
                     UPDATE events
-                    SET totalScore = totalScore + IFNULL(NEW.score, 0),
-                        countScore = countScore + 1,
+                    SET total_score = total_score + IFNULL(NEW.score, 0),
+                        count_score = count_score + 1,
                         updated_at = NOW()
                     WHERE id = NEW.event_id;
                 END IF;
@@ -45,19 +45,19 @@ return new class extends Migration
             BEGIN
                 IF (NEW.score != OLD.score) THEN
                     UPDATE events
-                    SET totalScore = totalScore + IFNULL(NEW.score, 0) - IFNULL(OLD.score, 0),
+                    SET total_score = total_score + IFNULL(NEW.score, 0) - IFNULL(OLD.score, 0),
                         updated_at = NOW()
                     WHERE id = NEW.event_id;
                 ELSEIF (OLD.status = "n") AND (NEW.status = "y") THEN
                     UPDATE events
-                    SET totalScore = totalScore + IFNULL(NEW.score, 0),
-                        countScore = countScore + 1,
+                    SET total_score = total_score + IFNULL(NEW.score, 0),
+                        count_score = count_score + 1,
                         updated_at = NOW()
                     WHERE id = NEW.event_id;
                 ELSEIF (OLD.status = "y") AND (NEW.status = "n")  THEN
                     UPDATE events
-                    SET totalScore = totalScore - IFNULL(NEW.score, 0),
-                        countScore = countScore - 1,
+                    SET total_score = total_score - IFNULL(NEW.score, 0),
+                        count_score = count_score - 1,
                         updated_at = NOW()
                     WHERE id = NEW.event_id;
                 END IF;
@@ -71,8 +71,8 @@ return new class extends Migration
             BEGIN
                 IF (OLD.status = "y") THEN
                     UPDATE events
-                    SET totalScore = totalScore - IFNULL(OLD.score, 0),
-                        countScore = countScore - 1,
+                    SET total_score = total_score - IFNULL(OLD.score, 0),
+                        count_score = count_score - 1,
                         updated_at = NOW()
                     WHERE id = OLD.event_id;
                 END IF;

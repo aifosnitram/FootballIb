@@ -13,8 +13,6 @@ class Person extends Model
     protected $fillable = [
         'first_name',
         'last_name',
-        'date_of_birth',
-        'nationality',
     ];
 
     public function player(): HasOne

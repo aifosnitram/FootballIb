@@ -19,49 +19,56 @@ class ClubSeeder extends Seeder
      */
     public function run(): void
     {
-        try {
-            $jsonData = file_get_contents(base_path('JSON/players.json'));
-            $data = json_decode($jsonData, true);
+        $path = base_path('JSON/players.json');
+        $jsonData = file_get_contents($path);
 
-            foreach ($data['stadiums'] as $stadiumData) {
-                $location = Location::where('name', $stadiumData['location'])->first();
+        if ($jsonData === false) {
+            throw new \RuntimeException("No s'ha pogut llegir {$path}");
+        }
 
-                if (!$location) {
-                    echo "Sense localitat per a l'estadi: " . $stadiumData['name'] . "\n";
-                    continue;
-                }
+        $data = json_decode($jsonData, true);
 
-                $stadium = Stadium::firstOrCreate(
-                    ['location_id' => $location->id, 'name' => $stadiumData['name']],
-                    ['address' => $stadiumData['address']]
+        if (!is_array($data) || !isset($data['stadiums'])) {
+            throw new \RuntimeException('JSON/players.json no té la clau stadiums');
+        }
+
+        foreach ($data['stadiums'] as $stadiumData) {
+            $location = Location::where('name', $stadiumData['location'])->first();
+
+            if (!$location) {
+                throw new \RuntimeException(
+                    "Cap localitat anomenada {$stadiumData['location']} per a l'estadi {$stadiumData['name']}"
+                );
+            }
+
+            $stadium = Stadium::firstOrCreate(
+                ['location_id' => $location->id, 'name' => $stadiumData['name']],
+                ['address' => $stadiumData['address']]
+            );
+
+            foreach ($stadiumData['teams'] as $teamData) {
+                $team = Team::firstOrCreate(
+                    ['team_name' => $teamData['name']],
+                    ['stadium_id' => $stadium->id]
                 );
 
-                foreach ($stadiumData['teams'] as $teamData) {
-                    $team = Team::firstOrCreate(
-                        ['teamName' => $teamData['name']],
-                        ['stadium_id' => $stadium->id]
+                foreach ($teamData['players'] as $playerData) {
+                    $person = Person::firstOrCreate([
+                        'first_name' => $playerData['first_name'],
+                        'last_name' => $playerData['last_name'],
+                    ]);
+
+                    // Un jugador per persona: person_id és únic a players.
+                    Player::firstOrCreate(
+                        ['person_id' => $person->id],
+                        [
+                            'nickname' => $playerData['nickname'],
+                            'shirt_number' => $playerData['shirt_number'],
+                            'team_id' => $team->id,
+                        ]
                     );
-
-                    foreach ($teamData['players'] as $playerData) {
-                        $person = Person::firstOrCreate([
-                            'first_name' => $playerData['first_name'],
-                            'last_name' => $playerData['last_name'],
-                        ]);
-
-                        // Un jugador per persona: person_id és únic a players.
-                        Player::firstOrCreate(
-                            ['person_id' => $person->id],
-                            [
-                                'nickname' => $playerData['nickname'],
-                                'shirtNumber' => $playerData['shirt_number'],
-                                'team_id' => $team->id,
-                            ]
-                        );
-                    }
                 }
             }
-        } catch (\Exception $e) {
-            echo "Error: " . $e->getMessage();
         }
     }
 }

@@ -14,6 +14,8 @@ return new class extends Migration
         Schema::create('matchdays', function (Blueprint $table) {
             $table->id();
             $table->date('date_of_reference');
+            $table->integer('total_score')->default(0);
+            $table->integer('count_score')->default(0);
             $table->timestamps();
         });
     }
